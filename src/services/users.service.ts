@@ -3,6 +3,7 @@ import { LoginDto } from '../dtos/auth/login.dto.js';
 import { RegisterDto } from '../dtos/auth/register.dto.js';
 import { UsersEntity } from '../entities/users.entity.js';
 import { UsersRepository } from '../repositories/users.repository.js';
+import { UpdateProfileDto } from '../dtos/auth/update-profile.dto.js';
 
 @Injectable()
 export class UsersService {
@@ -31,12 +32,28 @@ export class UsersService {
         return this.toResponse(user);
     }
 
-    resetPassword(email: string) {
-        const user = this.findActiveUser(email);
-        const newPassword = Math.random().toString(36).substring(2, 15);
+     resetPassword(email: string) {
+    const user = this.findActiveUser(email);
+    const newPassword = Math.random().toString(36).substring(2, 15);
 
-        this.usersRepository.updatePassword(user, newPassword);
+    this.usersRepository.updatePassword(user, newPassword);
+  }
+
+  updateProfile(currentEmail: string, updateProfileDto: UpdateProfileDto) {
+    const user = this.findActiveUser(currentEmail);
+
+    if (
+      updateProfileDto.email &&
+      updateProfileDto.email !== user.email &&
+      this.usersRepository.findByEmail(updateProfileDto.email)
+    ) {
+      throw new BadRequestException('El nuevo email ya esta en uso');
     }
+
+    const updated = this.usersRepository.updateProfile(user, updateProfileDto);
+    return this.toResponse(updated);
+  }
+
 
     getAllUsers() {
         return this.usersRepository.findAll().map(user => this.toResponse(user));
