@@ -37,4 +37,23 @@ export class UsersRepository {
         user.password = password;
         user.updatedAt = new Date();
     }
+    
+    updateProfile(user: UsersEntity, data: {
+    name?: string;
+    lastName?: string;
+    identificationNumber?: string;
+    email?: string;
+    photoUrl?: string;
+  }) {
+    if (data.name !== undefined) user.name = data.name;
+    if (data.lastName !== undefined) user.lastName = data.lastName;
+    if (data.identificationNumber !== undefined) {
+      user.identificationNumber = data.identificationNumber;
+    }
+    if (data.email !== undefined) user.email = data.email;
+    if (data.photoUrl !== undefined) user.photoUrl = data.photoUrl;
+    user.updatedAt = new Date();
+    return user;
+  }
+
 }
