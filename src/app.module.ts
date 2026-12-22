@@ -1,10 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { UsersController } from './controllers/users.controller.js';
+import { UsersService } from './services/users.service.js';
+import { MetasController } from './controllers/metas.controller.js';
+import { MetasService } from './services/metas.service.js';
+import { FriendsController } from './controllers/friends.controller.js';
+import { FriendsService } from './services/friends.service.js';
+import { UsersRepository } from './repositories/users.repository.js';
 
 @Module({
   imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [UsersController, MetasController, FriendsController],
+  providers: [UsersService, MetasService, FriendsService, UsersRepository],
 })
-export class AppModule {}
+export class AppModule { }
