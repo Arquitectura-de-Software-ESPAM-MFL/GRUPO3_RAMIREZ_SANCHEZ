@@ -4,7 +4,7 @@ API desarrollada para la asignatura **Arquitectura de Software** en **NestJS**, 
 
 ## Integrantes
 - Madeline Dayanna Ramírez Tumbaco
-- Sylvia Sánchez
+- Sylvia Soraya Sánchez Soria
 
 ## Arquitectura y modalidad
 - **Framework:** NestJS (Node.js / TypeScript)
