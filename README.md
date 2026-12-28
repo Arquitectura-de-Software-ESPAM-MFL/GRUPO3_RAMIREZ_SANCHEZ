@@ -4,7 +4,7 @@ API desarrollada para la asignatura **Arquitectura de Software** en **NestJS**, 
 
 ## Integrantes
 - Madeline Dayanna Ramírez Tumbaco
-- Sylvia Sánchez
+- Sylvia Soraya Sánchez Soria
 
 ## Arquitectura y modalidad
 - **Framework:** NestJS (Node.js / TypeScript)
@@ -21,8 +21,25 @@ API desarrollada para la asignatura **Arquitectura de Software** en **NestJS**, 
 - `POST /users/reset-password` — Restablecer contraseña
 - `PATCH /users/profile/:email` — Actualizar perfil de usuario
 
-### Módulos `metas` y `friends` (Sylvia Sánchez)
-- En desarrollo / por integrar.
+### Módulo `metas` (Sylvia Sánchez)
+
+- `POST /metas` — Crear una nueva meta o "vaca" de ahorro
+- `GET /metas` — Listar todas las metas registradas
+- `GET /metas/user/:email` — Consultar las metas creadas o donde participa un usuario
+- `GET /metas/:id` — Ver el detalle de una meta específica
+- `POST /metas/:id/invite` — Invitar a un amigo/usuario a participar en la meta
+- `PATCH /metas/:id` — Editar o modificar una meta activa
+- `PATCH /metas/:id/close` — Cerrar una meta
+
+### Módulo `friends` (Sylvia Sánchez)
+
+- `POST /friends/request` — Enviar solicitud de amistad entre usuarios
+- `GET /friends` — Listar todas las solicitudes registradas
+- `GET /friends/pending/:email` — Consultar solicitudes de amistad pendientes de un usuario
+- `GET /friends/:email` — Listar amigos aceptados de un usuario
+- `PATCH /friends/accept/:id` — Aceptar una solicitud de amistad
+- `PATCH /friends/reject/:id` — Rechazar una solicitud de amistad
+
 
 ## Cómo ejecutar el proyecto
 
