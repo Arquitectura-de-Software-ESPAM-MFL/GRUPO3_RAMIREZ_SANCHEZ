@@ -6,10 +6,20 @@ import { MetasService } from './services/metas.service.js';
 import { FriendsController } from './controllers/friends.controller.js';
 import { FriendsService } from './services/friends.service.js';
 import { UsersRepository } from './repositories/users.repository.js';
+import { MetasRepository } from './repositories/metas.repository.js';
+import { FriendsRepository } from './repositories/friends.repository.js';
 
 @Module({
   imports: [],
   controllers: [UsersController, MetasController, FriendsController],
-  providers: [UsersService, MetasService, FriendsService, UsersRepository],
+  providers: [
+    UsersService,
+    MetasService,
+    FriendsService,
+    UsersRepository,
+    MetasRepository,
+    FriendsRepository,
+  ],
 })
-export class AppModule { }
+export class AppModule {}
+
